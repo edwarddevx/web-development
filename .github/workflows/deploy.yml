@@ -1,5 +1,5 @@
 
-name: Deploy FORM Barbershop
+name: Deploy Portfolio Websites
 
 on:
   push:
@@ -17,7 +17,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-
   build:
     runs-on: ubuntu-latest
 
@@ -28,10 +27,17 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare websites
+        run: |
+          mkdir -p _site
+          cp -a barbershop-landing/. _site/
+          cp -a barbershop-landing _site/barbershop-landing
+          cp -a aurel-estate _site/aurel-estate
+
       - name: Upload website files
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./barbershop-landing
+          path: ./_site
 
   deploy:
     needs: build
